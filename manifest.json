@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "HELUN｜個人品牌與創作履歷",
+  "short_name": "HELUN",
+  "description": "杜赫倫的跨領域個人品牌作品與專業履歷",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101d2a",
+  "theme_color": "#101d2a",
+  "categories": ["portfolio", "design", "education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "所有作品", "url": "./#%E6%89%80%E6%9C%89%E4%BD%9C%E5%93%81", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "工作經歷", "url": "./#%E5%B7%A5%E4%BD%9C%E7%B6%93%E6%AD%B7", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101d2a">
+  <meta name="description" content="杜赫倫的跨領域個人品牌作品與專業履歷">
+  <title>HELUN｜個人品牌與創作履歷</title>
+  <!-- App 模式 -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="HELUN">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="shell">
+    <!-- 側邊選單：桌機固定於左側，平板與手機為滑出式抽屜 -->
+    <aside class="sidebar" id="sidebar" aria-label="主選單">
+      <div class="sidebar-top">
+        <a class="brand" href="#%E7%B8%BD%E8%A6%BD" data-view="總覽">
+          <span class="mark">H<span>.</span></span>
+          <span>HELUN<small>杜赫倫 · 創作履歷</small></span>
+        </a>
+        <button class="menu-close" id="menuClose" type="button" aria-label="關閉選單">×</button>
+      </div>
+      <nav id="nav"></nav>
+      <div class="sidefoot">
+        <span class="pill live">個人品牌檔案</span>
+        <p>設計 × 科技 × 教育<br>創業 × 運動</p>
+        <button class="sidebtn install" id="install" type="button">⤓ 安裝 App</button>
+        <button class="sidebtn" type="button" data-action="backup">備份／還原資料</button>
+        <button class="sidebtn" type="button" data-action="print">列印目前頁面</button>
+        <small>履歷基準：2026.10<br>補充至 2026.12.28</small>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+
+    <div class="content" id="content">
+      <header>
+        <button class="menu-btn" id="menuOpen" type="button" aria-label="開啟選單" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <div class="header-title" id="headerTitle">總覽</div>
+        <div class="searchbox">
+          <span aria-hidden="true">⌕</span>
+          <input id="globalSearch" type="search" autocomplete="off" placeholder="搜尋作品、技能、經歷…" aria-label="全站搜尋">
+        </div>
+        <button class="primary" id="add" type="button">＋ 新增紀錄</button>
+      </header>
+      <main id="main"></main>
+      <footer>
+        <span>HELUN / 杜赫倫　·　Creative portfolio</span>
+        <span>2026.12.28</span>
+      </footer>
+      <!-- 手機底部分頁列 -->
+      <nav class="tabbar" id="tabbar" aria-label="快速切換"></nav>
+    </div>
+  </div>
+
+  <!-- 紀錄詳情 -->
+  <dialog id="detail" aria-labelledby="detailTitle">
+    <div class="dialog-head">
+      <h2 id="detailTitle">紀錄詳情</h2>
+      <button class="close" type="button" aria-label="關閉">×</button>
+    </div>
+    <div id="detailBody"></div>
+  </dialog>
+
+  <!-- 新增／編輯紀錄 -->
+  <dialog id="editor" aria-labelledby="editTitle">
+    <div class="dialog-head">
+      <h2 id="editTitle">新增紀錄</h2>
+      <button class="close" type="button" aria-label="關閉">×</button>
+    </div>
+    <form id="editForm">
+      <label>名稱
+        <input name="title" required maxlength="100" placeholder="作品或經歷名稱">
+      </label>
+      <div class="field-row">
+        <label>分類
+          <select name="cat" id="catSelect"></select>
+        </label>
+        <label>狀態
+          <select name="status" id="statusSelect"></select>
+        </label>
+      </div>
+      <label id="digitalGroupField" hidden>開發類別
+        <select name="digitalGroup"></select>
+      </label>
+      <label>日期或期間
+        <input name="period" placeholder="例如 2026.12">
+      </label>
+      <label>內容／說明
+        <textarea name="desc" rows="4" placeholder="描述你的角色、成果、創作內容"></textarea>
+      </label>
+      <label>作品網址（選填）
+        <input name="url" type="url" placeholder="https://…">
+      </label>
+      <label>圖片（選填，限 2MB）
+        <input name="image" type="file" accept="image/*">
+      </label>
+      <p class="hint">新增或修改資料儲存在目前瀏覽器，可使用備份功能匯出。</p>
+      <div class="dialog-actions">
+        <button type="button" class="secondary cancel">取消</button>
+        <button type="submit" class="primary">儲存紀錄</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- 備份／還原 -->
+  <dialog id="backupDialog" aria-labelledby="backupTitle">
+    <div class="dialog-head">
+      <h2 id="backupTitle">備份／還原資料</h2>
+      <button class="close" type="button" aria-label="關閉">×</button>
+    </div>
+    <p>目前的資料保存在此瀏覽器。匯出 JSON 可保留你的新增及修改紀錄。</p>
+    <div class="dialog-actions">
+      <button id="export" type="button" class="primary">匯出 JSON</button>
+      <button id="importBtn" type="button" class="secondary">匯入 JSON</button>
+      <input id="importFile" type="file" accept=".json,application/json" hidden>
+    </div>
+    <hr>
+    <button id="reset" type="button" class="danger">還原初始資料</button>
+    <p class="hint">還原會清除本機修改，建議先匯出備份。</p>
+  </dialog>
+
+  <!-- 安裝說明 -->
+  <dialog id="installDialog" aria-labelledby="installTitle">
+    <div class="dialog-head">
+      <h2 id="installTitle">安裝 HELUN App</h2>
+      <button class="close" type="button" aria-label="關閉">×</button>
+    </div>
+    <p>安裝後可從主畫面或桌面直接開啟，離線時也能瀏覽。</p>
+    <ol class="steps" id="installSteps"></ol>
+  </dialog>
+
+  <div id="toast" role="status"></div>
+
+  <!-- 載入順序不可調換：資料 → 設定 → 儲存 → 畫面 → 事件 → App 模式 -->
+  <script src="js/data.js"></script>
+  <script src="js/github-data.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/views.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pwa.js"></script>
+</body>
+</html>
